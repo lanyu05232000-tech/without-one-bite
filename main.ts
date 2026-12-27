@@ -10,8 +10,11 @@ const line =
 
 if (line.length > CAP) throw new Error(`${line.length} chars over cap ${CAP}`);
 if (line.includes("\n")) throw new Error("entry must be a single line");
+// A padded line would waste cap characters without adding a joke.
+if (line.trim() !== line) throw new Error("entry must not have leading/trailing spaces");
 
+const OUTPUT_PATH = "/output/entry.txt";
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line + "\n", "utf8");
+writeFileSync(OUTPUT_PATH, line + "\n", "utf8");
 console.log(line);
 console.log(`chars: ${line.length} of ${CAP}`);
